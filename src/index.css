@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "tailwind-scrollbar-hide/v4";
+
+@layer base {
+  h1 {
+    @apply text-7xl md:text-9xl font-bold;
+  }
+  h2 {
+    @apply font-bold text-6xl md:text-8xl;
+  }
+  h3 {
+    @apply font-semibold text-4xl md:text-6xl;
+  }
+  h4 {
+    @apply font-semibold text-2xl md:text-4xl;
+  }
+  h5 {
+    @apply font-semibold text-xl md:text-2xl;
+  }
+  h6 {
+    @apply font-normal text-base md:text-xl;
+  }
+  p {
+    @apply text-sm md:text-base leading-relaxed;
+  }
+  a {
+    @apply text-sm md:text-base;
+  }
+}
+
+@layer utilities {
+  /* Shadow custom */
+  .shadow-theme {
+    @apply shadow-[0_4px_20px_rgba(0,0,0,0.08)];
+  }
+
+  .shadow-theme-dark {
+    @apply shadow-[0_1px_10px_rgba(251,251,235,0.08)];
+  }
+
+  .shadow-big {
+    @apply shadow-[0_0_30px_rgba(0,0,0,0.4)];
+  }
+  .text-theme {
+    color: #1e3a8a;
+  }
+}
+
+.clip-swiper {
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+}
+
+/* bullets */
+.swiper-pagination {
+  padding: 0 7%;
+  margin-bottom: 4rem;
+  justify-content: flex-start !important;
+  display: flex !important;
+}
+
+.swiper-pagination-bullet {
+  border: 2px solid white !important;
+  width: 20px !important;
+  height: 20px !important;
+  pointer-events: auto;
+  background-color: rgba(255, 255, 255, 0.5) !important;
+}
+.swiper-pagination-bullet-active {
+  width: 20px !important;
+  height: 20px !important;
+  background-color: white !important;
+}
+@media (max-width: 768px) {
+  .swiper-pagination {
+    justify-content: center !important;
+    padding-bottom: 5rem;
+    pointer-events: none; /* opsional, biar benar2 di tengah */
+  }
+}
+
+/* Panah navigasi */
+.swiper-button-next,
+.swiper-button-prev {
+  color: white !important; /* warna panah */
+  width: 35px !important; /* lebar tombol */
+  height: 35px !important; /* tinggi tombol */
+  z-index: 9999;
+  background-color: white !important; /* background tombol */
+  border-radius: 50%; /* buat bundar */
+  display: flex; /* center panah */
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important; /* efek shadow halus */
+  transition: all 0.3s ease !important; /* animasi hover */
+  padding: 0.6rem !important;
+  margin-right: 10px !important;
+  margin-left: 10px !important;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  transform: scale(1.1); /* zoom sedikit saat hover */
+  background-color: white !important; /* ganti warna background saat hover */
+  color: #fff !important; /* panah jadi putih */
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 24px !important; /* ukuran panah lebih jelas */
+  font-weight: bold !important;
+}
+
+.perspective {
+  perspective: 1000px;
+}
+
+.text-outline {
+  -webkit-text-stroke: 1px #f5f5f5; /* stroke sangat tipis */
+  color: #013432;
+}
+
+.wrapper .item2:hover ~ .item1 .item1-img {
+  opacity: 0;
+  transition: 0.5s;
+}
+
+/* infinity scrool */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 80s linear infinite;
+  /* will-change: transform; */
+}
